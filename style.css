@@ -1,0 +1,712 @@
+/* ============================================================
+   Pregnancy Due Date Calculator — style.css
+   Dark theme with warm gold (#f59e0b) and pink (#ec4899) accents
+   Mobile-first responsive design
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold:        #f59e0b;
+  --gold-light:  #fcd34d;
+  --gold-dark:   #b45309;
+  --pink:        #ec4899;
+  --pink-light:  #f9a8d4;
+  --pink-dark:   #9d174d;
+
+  --bg-base:     #0f0f13;
+  --bg-card:     #1a1a24;
+  --bg-panel:    #22223a;
+  --bg-hover:    #2a2a42;
+  --bg-input:    #111120;
+
+  --border:      #2e2e48;
+  --border-focus:#f59e0b;
+
+  --text-primary:   #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted:     #6b7280;
+  --text-gold:      #f59e0b;
+  --text-pink:      #ec4899;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --shadow-card: 0 4px 32px rgba(0,0,0,0.45);
+  --shadow-btn:  0 2px 16px rgba(245,158,11,0.25);
+
+  --transition: 0.22s ease;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ---------- Page Wrapper ---------- */
+.page-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  text-align: center;
+  padding: 48px 0 32px;
+}
+
+.header-icon {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.site-title {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.site-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Calculator Card ---------- */
+.calculator-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 480px) {
+  .calculator-card {
+    padding: 24px 18px;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ---------- Section Label ---------- */
+.section-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+/* ---------- Method Tabs ---------- */
+.method-section {
+  margin-bottom: 28px;
+}
+
+.method-tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 5px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--pink-dark) 100%);
+  color: #fff;
+}
+
+@media (max-width: 420px) {
+  .tab-btn {
+    font-size: 0.78rem;
+    padding: 9px 4px;
+  }
+}
+
+/* ---------- Input Panels ---------- */
+.input-panel {
+  display: none;
+  margin-bottom: 24px;
+}
+
+.input-panel.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.input-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.input-hint {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.date-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-family: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.18);
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+/* ---------- IVF Type Radio ---------- */
+.ivf-type-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.radio-label:hover {
+  background: var(--bg-hover);
+  border-color: var(--gold);
+}
+
+.radio-label input[type="radio"] {
+  accent-color: var(--gold);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.radio-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Calculate Button ---------- */
+.calc-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.calc-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 24px rgba(245,158,11,0.35);
+}
+
+.calc-btn:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ---------- Error Message ---------- */
+.error-msg {
+  color: #f87171;
+  font-size: 0.88rem;
+  margin-top: 10px;
+  text-align: center;
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+/* ---------- Results Section ---------- */
+.results-section {
+  margin-top: 32px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ---------- EDD Hero ---------- */
+.edd-hero {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(245,158,11,0.1) 0%, rgba(236,72,153,0.1) 100%);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  margin-bottom: 24px;
+}
+
+.edd-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.edd-date {
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.edd-sub {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Stats Grid ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 520px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 12px;
+  text-align: center;
+  transition: border-color var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--gold);
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Progress Bar ---------- */
+.progress-section {
+  margin-bottom: 32px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.progress-pct {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.progress-track {
+  position: relative;
+  height: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: visible;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--pink) 100%);
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+  /* Clip to track */
+  max-width: 100%;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 100%);
+  border: 2px solid var(--bg-card);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(245,158,11,0.5);
+  opacity: 0;
+  transition: opacity 0.4s ease 0.8s;
+  z-index: 2;
+}
+
+.progress-fill.has-value::after {
+  opacity: 1;
+}
+
+/* Trimester markers */
+.progress-markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marker-line {
+  display: block;
+  width: 1.5px;
+  height: 14px;
+  background: rgba(255,255,255,0.15);
+}
+
+.marker-text {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.trimester-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.trimester-labels span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  flex: 1;
+}
+
+.trimester-labels span:first-child { text-align: left; }
+.trimester-labels span:last-child  { text-align: right; }
+
+/* ---------- Milestones Table ---------- */
+.milestones-section {
+  margin-bottom: 28px;
+}
+
+.milestones-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.milestones-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.milestones-table thead {
+  background: var(--bg-panel);
+}
+
+.milestones-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.milestones-table td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.milestones-table tbody tr {
+  transition: background var(--transition);
+}
+
+.milestones-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+/* Past milestone */
+.milestones-table tbody tr.milestone-past td {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.milestones-table tbody tr.milestone-past td:first-child {
+  color: var(--text-muted);
+}
+
+/* Current milestone highlight */
+.milestones-table tbody tr.milestone-current {
+  background: rgba(245,158,11,0.07);
+}
+
+.milestones-table tbody tr.milestone-current td {
+  color: var(--text-primary);
+}
+
+/* Milestone name cell */
+.milestone-name {
+  font-weight: 600;
+  color: var(--text-primary) !important;
+}
+
+/* Week badge */
+.week-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  background: rgba(245,158,11,0.12);
+  color: var(--gold);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge.past {
+  background: rgba(107,114,128,0.15);
+  color: var(--text-muted);
+}
+
+.status-badge.upcoming {
+  background: rgba(245,158,11,0.12);
+  color: var(--gold);
+}
+
+.status-badge.current {
+  background: rgba(236,72,153,0.15);
+  color: var(--pink);
+}
+
+.status-badge.due {
+  background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(236,72,153,0.2));
+  color: var(--pink-light);
+}
+
+/* ---------- Disclaimer ---------- */
+.disclaimer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+  padding: 16px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* ---------- Utility ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 0 16px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.site-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.site-footer a:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+.footer-donate {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.footer-donate code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+/* ---------- Scrollbar styling ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ---------- Selection color ---------- */
+::selection {
+  background: rgba(245,158,11,0.3);
+  color: var(--text-primary);
+}

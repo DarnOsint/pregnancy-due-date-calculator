@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pregnancy Due Date Calculator 2025 | Free Due Date and Week Tracker</title>
+  <meta name="description" content="Free pregnancy due date calculator. Enter your last period, conception date, or IVF transfer date to get your estimated due date, current week, trimester, countdown, and key milestone dates." />
+  <meta name="keywords" content="pregnancy due date calculator, due date calculator, pregnancy week calculator, EDD calculator, LMP calculator, IVF due date, pregnancy tracker, trimester calculator, conception date calculator" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pregnancy Due Date Calculator 2025 | Free Due Date and Week Tracker" />
+  <meta property="og:description" content="Calculate your estimated due date, current pregnancy week, trimester, and key milestone dates — free, instant, no signup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/pregnancy-due-date-calculator" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pregnancy Due Date Calculator 2025" />
+  <meta name="twitter:description" content="Free due date calculator with week tracker, trimester info, and milestone table." />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pregnancy Due Date Calculator",
+    "description": "Free pregnancy due date calculator supporting LMP, conception date, and IVF transfer date methods.",
+    "url": "https://DarnOsint.github.io/pregnancy-due-date-calculator",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-icon">&#x1F930;</div>
+      <h1 class="site-title">Pregnancy Due Date Calculator</h1>
+      <p class="site-subtitle">Free &bull; Instant &bull; No Signup &bull; 2025</p>
+    </header>
+
+    <!-- Calculator Card -->
+    <main class="calculator-card">
+
+      <!-- Method Toggle -->
+      <section class="method-section">
+        <h2 class="section-label">How would you like to calculate?</h2>
+        <div class="method-tabs" role="tablist" aria-label="Calculation method">
+          <button class="tab-btn active" role="tab" aria-selected="true"  data-method="lmp"        id="tab-lmp"        aria-controls="panel-lmp">Last Period</button>
+          <button class="tab-btn"        role="tab" aria-selected="false" data-method="conception" id="tab-conception" aria-controls="panel-conception">Conception Date</button>
+          <button class="tab-btn"        role="tab" aria-selected="false" data-method="ivf"        id="tab-ivf"        aria-controls="panel-ivf">IVF Transfer</button>
+        </div>
+      </section>
+
+      <!-- LMP Panel -->
+      <div class="input-panel active" id="panel-lmp" role="tabpanel" aria-labelledby="tab-lmp">
+        <label class="input-label" for="lmp-date">
+          First day of your last menstrual period (LMP)
+          <span class="input-hint">This is the most common method used by doctors.</span>
+        </label>
+        <input class="date-input" type="date" id="lmp-date" />
+      </div>
+
+      <!-- Conception Panel -->
+      <div class="input-panel" id="panel-conception" role="tabpanel" aria-labelledby="tab-conception">
+        <label class="input-label" for="conception-date">
+          Date of conception
+          <span class="input-hint">The day you believe conception occurred.</span>
+        </label>
+        <input class="date-input" type="date" id="conception-date" />
+      </div>
+
+      <!-- IVF Panel -->
+      <div class="input-panel" id="panel-ivf" role="tabpanel" aria-labelledby="tab-ivf">
+        <label class="input-label" for="ivf-date">
+          Embryo transfer date
+          <span class="input-hint">The date of your IVF embryo transfer procedure.</span>
+        </label>
+        <input class="date-input" type="date" id="ivf-date" />
+
+        <div class="ivf-type-group" role="group" aria-label="Transfer type">
+          <label class="radio-label">
+            <input type="radio" name="ivf-type" value="day5" checked /> Day 5 transfer (blastocyst) <span class="radio-hint">— most common</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="ivf-type" value="day3" /> Day 3 transfer (cleavage stage)
+          </label>
+        </div>
+      </div>
+
+      <!-- Calculate Button -->
+      <button class="calc-btn" id="calc-btn" type="button">Calculate Due Date</button>
+
+      <!-- Error Message -->
+      <p class="error-msg hidden" id="error-msg" role="alert">Please enter a valid date to continue.</p>
+
+      <!-- Results Section -->
+      <section class="results-section hidden" id="results-section" aria-live="polite">
+
+        <!-- EDD Hero -->
+        <div class="edd-hero">
+          <div class="edd-label">Estimated Due Date</div>
+          <div class="edd-date" id="edd-date">—</div>
+          <div class="edd-sub" id="edd-sub"></div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-weeks">—</div>
+            <div class="stat-label">Weeks Along</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-trimester">—</div>
+            <div class="stat-label">Trimester</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-days-left">—</div>
+            <div class="stat-label">Days Until Due</div>
+          </div>
+          <div class="stat-card" id="conception-card">
+            <div class="stat-value" id="stat-conception">—</div>
+            <div class="stat-label">Est. Conception</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+          <div class="progress-header">
+            <span class="progress-label" id="progress-label">Progress through pregnancy</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-markers">
+              <span class="marker" style="left:32.5%" title="End of 1st trimester (week 13)">
+                <span class="marker-line"></span>
+                <span class="marker-text">13w</span>
+              </span>
+              <span class="marker" style="left:65%" title="End of 2nd trimester (week 26)">
+                <span class="marker-line"></span>
+                <span class="marker-text">26w</span>
+              </span>
+              <span class="marker" style="left:92.5%" title="Full term (week 37)">
+                <span class="marker-line"></span>
+                <span class="marker-text">37w</span>
+              </span>
+            </div>
+          </div>
+          <div class="trimester-labels">
+            <span>1st Trimester</span>
+            <span>2nd Trimester</span>
+            <span>3rd Trimester</span>
+          </div>
+        </div>
+
+        <!-- Milestones Table -->
+        <div class="milestones-section">
+          <h2 class="milestones-title">Key Milestone Dates</h2>
+          <div class="table-wrapper">
+            <table class="milestones-table" id="milestones-table">
+              <thead>
+                <tr>
+                  <th>Milestone</th>
+                  <th>Week</th>
+                  <th>Estimated Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="milestones-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="disclaimer">
+          This calculator is for informational purposes only and does not constitute medical advice.
+          Due dates are estimates — only about 5% of babies are born on their exact due date.
+          Always consult your healthcare provider for personalized guidance.
+        </p>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>
+        Made with &#x2764;&#xFE0F; by <a href="https://github.com/DarnOsint" target="_blank" rel="noopener noreferrer">DarnOsint</a>
+        &bull;
+        <a href="https://DarnOsint.github.io/pregnancy-due-date-calculator" target="_blank" rel="noopener noreferrer">Live Tool</a>
+        &bull;
+        <a href="https://github.com/DarnOsint/pregnancy-due-date-calculator" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+      <p class="footer-donate">
+        Found this useful?
+        <strong>BTC:</strong> <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+        &nbsp;|&nbsp;
+        <strong>SOL:</strong> <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
